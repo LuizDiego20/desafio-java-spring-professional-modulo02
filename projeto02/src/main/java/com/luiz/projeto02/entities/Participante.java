@@ -1,7 +1,13 @@
 package com.luiz.projeto02.entities;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
 
 @Entity
@@ -12,6 +18,10 @@ public class Participante {
     private Integer id;
     private String nome;
     private String email;
+
+    @ManyToMany
+    @JoinTable(name = "tb_participantes_atividades", joinColumns = @JoinColumn(name = "participantes_id"), inverseJoinColumns = @JoinColumn(name = "atividades_id"))
+    private Set<Atividade> atividades = new HashSet<>();
 
     public Participante(){
     }

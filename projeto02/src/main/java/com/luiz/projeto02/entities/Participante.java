@@ -24,7 +24,7 @@ public class Participante {
 
     @ManyToMany
     @JoinTable(name = "tb_participantes_atividades", joinColumns = @JoinColumn(name = "participantes_id"), inverseJoinColumns = @JoinColumn(name = "atividades_id"))
-    private Set<Atividade> atividades = new HashSet<>();
+    private Set<Atividade> atividades = new HashSet<>(); 
 
     public Participante(){
     }
@@ -59,6 +59,10 @@ public class Participante {
         this.email = email;
     }
 
+    public Set<Atividade> getAtividades() {
+        return atividades;
+    }
+    
     @Override
     public int hashCode() {
         final int prime = 31;
